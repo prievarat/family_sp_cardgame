@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Speak Cards – EN↔HU (44 expressions)</title>
+  <title>Speak Cards – EN↔HU (Clusters)</title>
   <style>
     :root{
       --bg: #f7f8fc;
@@ -32,105 +32,59 @@
         radial-gradient(1200px 800px at 50% 120%, #f3f9ff, transparent 60%),
         var(--bg);
     }
-    .wrap{
-      max-width:1100px;
-      margin-inline:auto;
-      padding: clamp(16px, 2vw, 28px);
-    }
+    .wrap{ max-width:1100px; margin-inline:auto; padding: clamp(16px, 2vw, 28px); }
     header{
       display:flex; gap:16px; align-items:center; justify-content:space-between;
       padding:18px 22px; background:linear-gradient(180deg, #ffffffcc, #ffffffa8);
       backdrop-filter: blur(6px);
       border:1px solid #e9e9f2; border-radius:18px;
       box-shadow: var(--shadow);
+      flex-wrap:wrap;
     }
-    .brand{
-      display:flex; gap:12px; align-items:center;
-    }
+    .brand{ display:flex; gap:12px; align-items:center; }
     .badge{
       display:inline-flex; align-items:center; gap:8px;
       padding:6px 10px; border-radius:999px; font-weight:600; font-size:13px;
       background: var(--primary-200); color: #3b2fb4; border:1px solid #d5d1ff;
     }
-    .brand h1{
-      font-size: clamp(18px, 2.4vw, 24px);
-      line-height:1.15; margin:0;
-    }
-    .controls{
-      display:flex; gap:12px; flex-wrap:wrap; align-items:center; justify-content:flex-end;
-    }
-    .seg{
-      background:#fff; border:1px solid #e6e7ef; border-radius:12px; padding:4px;
-      display:inline-flex; gap:4px; box-shadow: var(--shadow);
-    }
-    .seg button{
-      border:0; background:transparent; padding:8px 14px; border-radius:10px; cursor:pointer;
-      font-weight:600; color:var(--muted);
-    }
+    .brand h1{ font-size: clamp(18px, 2.4vw, 24px); line-height:1.15; margin:0; }
+    .controls{ display:flex; gap:12px; flex-wrap:wrap; align-items:center; justify-content:flex-end; }
+    .seg{ background:#fff; border:1px solid #e6e7ef; border-radius:12px; padding:4px; display:inline-flex; gap:4px; box-shadow: var(--shadow); }
+    .seg button{ border:0; background:transparent; padding:8px 14px; border-radius:10px; cursor:pointer; font-weight:600; color:var(--muted); }
     .seg button[aria-pressed="true"]{ background:var(--primary); color:white; }
-    .btn{
-      border:0; background:var(--primary); color:white; padding:10px 14px; border-radius:12px; font-weight:700; cursor:pointer;
-      box-shadow: var(--shadow);
-    }
+    .btn{ border:0; background:var(--primary); color:white; padding:10px 14px; border-radius:12px; font-weight:700; cursor:pointer; box-shadow: var(--shadow); }
     .btn.secondary{ background:#fff; color:var(--ink); border:1px solid #e6e7ef; }
     .btn.ghost{ background:transparent; color:var(--ink); border:1px solid #e6e7ef; }
     .btn:focus-visible{ outline:none; box-shadow: var(--ring); }
-    .panel{
-      margin-top:18px;
-      display:grid; grid-template-columns: 1fr; gap:16px;
-    }
-    .bar{
-      display:flex; gap:12px; align-items:center; justify-content:space-between;
-      padding:14px 16px; background:#fff; border:1px solid #e6e7ef; border-radius:16px; box-shadow: var(--shadow);
-      flex-wrap:wrap;
-    }
-    .timer{
-      font-variant-numeric: tabular-nums;
-      font-weight:800; font-size: clamp(18px, 2.6vw, 24px);
-    }
+    .panel{ margin-top:18px; display:grid; grid-template-columns: 1fr; gap:16px; }
+    .bar{ display:flex; gap:12px; align-items:center; justify-content:space-between; padding:14px 16px; background:#fff; border:1px solid #e6e7ef; border-radius:16px; box-shadow: var(--shadow); flex-wrap:wrap; }
+    .timer{ font-variant-numeric: tabular-nums; font-weight:800; font-size: clamp(18px, 2.6vw, 24px); }
     .stats{ color:var(--muted); font-weight:600; display:flex; gap:18px; flex-wrap:wrap; }
     .stats b{ color:var(--ink); }
-    .cards{
-      display:grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap:16px;
-    }
-    .card{
-      position:relative; height:180px; perspective:1000px; cursor:pointer; outline:none;
-    }
-    .card .inner{
-      position:absolute; inset:0; border-radius:18px; transform-style:preserve-3d; transition: transform .55s cubic-bezier(.2,.7,.1,1);
-      box-shadow: var(--shadow);
-    }
+    .cards{ display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:16px; }
+    .card{ position:relative; height:180px; perspective:1000px; cursor:pointer; outline:none; }
+    .card .inner{ position:absolute; inset:0; border-radius:18px; transform-style:preserve-3d; transition: transform .55s cubic-bezier(.2,.7,.1,1); box-shadow: var(--shadow); }
     .card[data-flipped="true"] .inner{ transform: rotateY(180deg); }
-    .face{
-      position:absolute; inset:0; border-radius:18px; padding:16px 16px 44px 16px; display:flex; align-items:center; justify-content:center; text-align:center;
-      backface-visibility:hidden; background:var(--card); border:1px solid #e6e7ef;
-    }
+    .face{ position:absolute; inset:0; border-radius:18px; padding:16px 16px 44px 16px; display:flex; align-items:center; justify-content:center; text-align:center; backface-visibility:hidden; background:var(--card); border:1px solid #e6e7ef; }
     .face.back{ transform: rotateY(180deg); }
-    .face .text{
-      font-size: clamp(15px, 1.6vw, 18px); line-height:1.35; font-weight:700;
-    }
+    .face .text{ font-size: clamp(15px, 1.6vw, 18px); line-height:1.35; font-weight:700; }
     .hint{ position:absolute; bottom:10px; left:12px; font-size:12px; color:var(--muted); }
-    .toggle-used{
-      position:absolute; right:10px; bottom:10px; border:0; background:#fff; border:1px solid #e6e7ef;
-      padding:6px 10px; border-radius:10px; font-weight:700; cursor:pointer;
-    }
+    .toggle-used{ position:absolute; right:10px; bottom:10px; border:0; background:#fff; border:1px solid #e6e7ef; padding:6px 10px; border-radius:10px; font-weight:700; cursor:pointer; }
     .toggle-used[aria-pressed="true"]{ background: var(--good); color:#fff; border-color: transparent; }
-    .used-ribbon{
-      position:absolute; inset:0; border-radius:18px; pointer-events:none; mix-blend-mode:multiply;
-      background: var(--strike); opacity:.7; display:none;
-    }
+    .used-ribbon{ position:absolute; inset:0; border-radius:18px; pointer-events:none; mix-blend-mode:multiply; background: var(--strike); opacity:.7; display:none; }
     .card[data-used="true"] .used-ribbon{ display:block; }
     .card[data-used="true"] .face{ opacity:.75; }
-    .toolbar{
-      display:flex; gap:10px; flex-wrap:wrap;
-    }
+    .toolbar{ display:flex; gap:10px; flex-wrap:wrap; }
     .footer-note{ color:var(--muted); font-size:13px; }
-    @media (max-width:480px){
-      .card{ height:160px; }
-      .hint{ display:none; }
+    .cluster{
+      display:flex; align-items:center; gap:8px; background:#fff; border:1px solid #e6e7ef; border-radius:12px; padding:6px 10px; box-shadow: var(--shadow);
     }
+    .cluster label{ font-size:13px; font-weight:700; color:var(--muted); }
+    .cluster select{
+      border:0; background:transparent; font-weight:800; padding:6px 4px; outline:none; color:var(--ink);
+    }
+    .empty{ display:grid; place-items:center; padding:40px; border:2px dashed #e5e7ef; border-radius:16px; background:#fff; color:var(--muted); font-weight:700; }
+    @media (max-width:480px){ .card{ height:160px; } .hint{ display:none; } }
   </style>
 </head>
 <body>
@@ -138,9 +92,13 @@
     <header>
       <div class="brand">
         <div class="badge">EN ↔ HU</div>
-        <h1>Speak Cards • 44 Expressions</h1>
+        <h1 id="title">Speak Cards • <span id="clusterName">Family</span> (<span id="count">0</span>)</h1>
       </div>
       <div class="controls">
+        <div class="cluster" title="Choose a topic cluster">
+          <label for="clusterSelect">Cluster:</label>
+          <select id="clusterSelect" aria-label="Choose cluster"></select>
+        </div>
         <div class="seg" role="group" aria-label="Deal count">
           <button class="deal-size" data-n="3" aria-pressed="true" title="Deal 3 cards">3</button>
           <button class="deal-size" data-n="5" aria-pressed="false" title="Deal 5 cards">5</button>
@@ -177,8 +135,9 @@
   </div>
 
   <script>
-    // The 44 expression pairs
-    const DECK = [
+    // --- Data: clusters ---
+    // Family cluster – taken from your current deck
+    const FAMILY = [
       {en:"I’m not sure what/where/why exactly.", hu:"nem tudom, pontosan mit/hol/miért …"},
       {en:"his main interest is …", hu:"fő érdeklődési köre …"},
       {en:"a lot of people get divorced and live on their own, and bring up their children on their own", hu:"sokan elválnak, és egyedül élnek, és a gyerekeiket is egyedül nevelik"},
@@ -225,63 +184,115 @@
       {en:"so they say", hu:"legalábbis ezt mondják"},
     ];
 
+    // Routine cluster – placeholder (küldöd a végleges DB-t és beleégetjük)
+    const ROUTINE = [
+      {en:"My daily routine is a bit different now that I'm working/studying…", hu:"Egy kicsit más a napjaim beosztása most, hogy tanulok/dolgozom…"},
+      {en:"I get a cake or something on the way.", hu:"Veszek egy sütit, vagy valami mást útközben."},
+      {en:"All the time.", hu:"Állandóan."},
+      {en:"There are certain tasks I have to do…", hu:"Vannak bizonyos feladatok, amiket el kell végeznem…"},
+      {en:"It is quite nice because it means…", hu:"Ez elég jó, mert ez azt jelenti, hogy…"},
+      {en:"I have some homework to do.", hu:"Van házim, amit meg kell csinálnom."},
+      {en:"Afterwards.", hu:"Azután."},
+      {en:"I have an excuse to do something.", hu:"Van mentségem arra, hogy…"},
+      {en:"I tend to (do something).", hu:"Hajlamos vagyok arra, hogy…"},
+      {en:"I find it quite difficult (to do something).", hu:"Elég nehéznek találom, hogy…"},
+      {en:"It's (not) something I particularly enjoy.", hu:"Ez egy olyan valami, amit (nem) különösen élvezek."},
+      {en:"I stay quite late at work/school.", hu:"Sokáig dolgozom / sokáig vagyok iskolában."},
+      {en:"I do some shopping on the way back home.", hu:"Bevásárolok hazafelé."},
+      {en:"I don't read as many books as I should / used to.", hu:"Nem olvasok annyit, amennyit kellene / amennyit régen szoktam."},
+      {en:"I like to find time in the day for things that are really important to me.", hu:"Szeretek időt találni a nap során azokra a dolgokra, amelyek igazán fontosak a számomra."},
+      {en:"Learning to play the piano, etc. is very demanding.", hu:"Zongorázni megtanulni stb. nagyon megterhelő."},
+      {en:"Some things have to be done at a certain time.", hu:"Bizonyos dolgokat időre meg kell csinálni."},
+      {en:"I give these things priority (over other things).", hu:"Ezek a dolgok prioritást élveznek (más dolgokkal szemben)."},
+      {en:"I don't have special times for these things.", hu:"Nincs külön idő félretéve ezeknek a dolgoknak."},
+      {en:"I have to get up very early to go to lessons.", hu:"Nagyon korán kell kelnem, mert óráim vannak / iskolába járok."},
+      {en:"I have a lot of family commitments.", hu:"Sok családi kötelezettségem van."},
+      {en:"One thing is regular in my life, and that is…", hu:"Egy dolog rendszeres az életemben, ez pedig…"},
+      {en:"For some reason…", hu:"Valamilyen okból kifolyólag…"},
+      {en:"I find this both challenging and satisfying.", hu:"Ez nagy kihívást és nagy elégedettséget jelent számomra."},
+      {en:"I feel I've achieved something.", hu:"Úgy érzem, hogy elértem valamit."},
+      {en:"I spend a lot of time learning…", hu:"Sok időt töltök tanulással…"},
+      {en:"I sometimes have free periods with no lessons.", hu:"Néha lyukasóráim vannak."},
+      {en:"From this time onwards…", hu:"Innentől kezdve…"},
+      {en:"I suppose a bit of balance in everything is really important.", hu:"Úgy gondolom, hogy az egyensúly mindenben rendkívül fontos."},
+      {en:"Sometimes I oversleep and miss the bus in the morning.", hu:"Néha elalszom, és lekésem a buszt reggel."},
+    ];
+
+    const CLUSTERS = {
+      Family: FAMILY,
+      Routine: ROUTINE,
+    };
+
+    // Build an "All" virtual deck from every cluster
+    function allDeck(){
+      const all = [];
+      Object.values(CLUSTERS).forEach(arr=>{ if(Array.isArray(arr)) all.push(...arr); });
+      return all;
+    }
+    function getDeck(name){ return name==='All' ? allDeck() : (CLUSTERS[name]||[]); }
+
     // --- Utilities
     const $ = sel => document.querySelector(sel);
     const $$ = sel => Array.from(document.querySelectorAll(sel));
     const choice = (arr, n) => {
-      // Fisher–Yates shuffle copy, return first n
       const a = [...arr];
-      for(let i=a.length-1;i>0;i--){
-        const j = Math.floor(Math.random()*(i+1));
-        [a[i],a[j]] = [a[j],a[i]];
-      }
+      for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; }
       return a.slice(0, n);
     };
-    const fmt = (ms) => {
-      const s = Math.floor(ms/1000);
-      const m = Math.floor(s/60);
-      const r = s % 60;
-      return String(m).padStart(2,'0')+':'+String(r).padStart(2,'0');
-    };
+    const fmt = (ms) => { const s = Math.floor(ms/1000); const m = Math.floor(s/60); const r = s % 60; return String(m).padStart(2,'0')+':'+String(r).padStart(2,'0'); };
+    const escapeHTML = (str) => String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#039;'}[s]));
 
     // --- Timer
     let running = false, startAt = 0, elapsed = 0, tick = null;
     const updateClock = () => { $('#timeLabel').textContent = fmt(elapsed + (running ? (Date.now()-startAt) : 0)); };
-    const startTimer = () => {
-      if(running) return;
-      running = true;
-      startAt = Date.now();
-      $('#startPauseBtn').textContent = 'Pause';
-      tick = setInterval(updateClock, 200);
-    };
-    const pauseTimer = () => {
-      if(!running) return;
-      running = false;
-      elapsed += Date.now()-startAt;
-      clearInterval(tick);
-      $('#startPauseBtn').textContent = 'Resume';
-      updateClock();
-    };
-    const resetTimer = () => {
-      running = false; startAt = 0; elapsed = 0; clearInterval(tick);
-      $('#startPauseBtn').textContent = 'Start';
-      updateClock();
-    };
+    const startTimer = () => { if(running) return; running = true; startAt = Date.now(); $('#startPauseBtn').textContent = 'Pause'; tick = setInterval(updateClock, 200); };
+    const pauseTimer = () => { if(!running) return; running = false; elapsed += Date.now()-startAt; clearInterval(tick); $('#startPauseBtn').textContent = 'Resume'; updateClock(); };
+    const resetTimer = () => { running = false; startAt = 0; elapsed = 0; clearInterval(tick); $('#startPauseBtn').textContent = 'Start'; updateClock(); };
+
     $('#startPauseBtn').addEventListener('click', () => running ? pauseTimer() : startTimer());
     $('#resetTimerBtn').addEventListener('click', resetTimer);
     updateClock();
 
     // --- Deal size controls
     let dealN = 3;
-    $$('.deal-size').forEach(btn=>btn.addEventListener('click', e=>{
+    $$('.deal-size').forEach(btn=>btn.addEventListener('click', ()=>{
       $$('.deal-size').forEach(b=>b.setAttribute('aria-pressed','false'));
       btn.setAttribute('aria-pressed','true');
       dealN = parseInt(btn.dataset.n,10);
     }));
 
+    // --- Cluster handling
+    const sel = $('#clusterSelect');
+    ['All', ...Object.keys(CLUSTERS)].forEach(name=>{
+      const opt = document.createElement('option');
+      opt.value = name; opt.textContent = name; sel.appendChild(opt);
+    });
+    let activeCluster = localStorage.getItem('speakcards.cluster') || 'Family';
+    sel.value = activeCluster;
+
+    function setCluster(name){
+      activeCluster = name;
+      localStorage.setItem('speakcards.cluster', name);
+      const deck = getDeck(activeCluster);
+      $('#clusterName').textContent = activeCluster;
+      $('#count').textContent = deck.length;
+      // reset UI state when switching cluster
+      cardsEl.innerHTML = '';
+      refreshStats();
+      resetTimer();
+    }
+
+    sel.addEventListener('change', ()=>{ setCluster(sel.value); });
+
     // --- Card rendering
     const cardsEl = $('#cards');
     let current = [];
+
+    function renderEmpty(){
+      cardsEl.innerHTML = `<div class="empty">No cards in this cluster yet. Choose another cluster or click <b>Deal</b> after adding items.</div>`;
+      refreshStats();
+    }
+
     function renderCards(items){
       cardsEl.innerHTML = '';
       items.forEach((it, idx)=>{
@@ -307,20 +318,15 @@
           <div class="used-ribbon"></div>
           <button class="toggle-used" aria-pressed="false" title="Mark as used">Used</button>
         `;
-        // Flip by clicking the card body (but not the Used button)
         el.addEventListener('click', (ev)=>{
-          if(ev.target.closest('.toggle-used')) return; // do not flip when clicking 'Used'
+          if(ev.target.closest('.toggle-used')) return;
           const flipped = el.dataset.flipped === 'true';
           el.dataset.flipped = String(!flipped);
           el.setAttribute('aria-label', `Card ${idx+1}: ${!flipped ? 'Hungarian' : 'English'} side`);
         });
         el.addEventListener('keydown', (ev)=>{
-          if(ev.key === 'Enter' || ev.key === ' '){
-            ev.preventDefault();
-            el.click();
-          }
+          if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); el.click(); }
         });
-        // Used toggle
         el.querySelector('.toggle-used').addEventListener('click', (ev)=>{
           ev.stopPropagation();
           const used = el.dataset.used === 'true' ? 'false' : 'true';
@@ -328,7 +334,6 @@
           ev.currentTarget.setAttribute('aria-pressed', used);
           refreshStats();
         });
-
         cardsEl.appendChild(el);
       });
       refreshStats();
@@ -343,18 +348,15 @@
     }
 
     function deal(n){
-      current = choice(DECK, n);
+      const deck = getDeck(activeCluster);
+      if(deck.length === 0){ renderEmpty(); return; }
+      const k = Math.min(n, deck.length);
+      current = choice(deck, k);
       renderCards(current);
-      if(!running && elapsed===0){ startTimer(); } // auto-start on first deal
+      if(!running && elapsed===0){ startTimer(); }
     }
 
-    function redeal(){
-      if(current.length){
-        deal(current.length);
-      }else{
-        deal(dealN);
-      }
-    }
+    function redeal(){ current.length ? deal(current.length) : deal(dealN); }
 
     $('#dealBtn').addEventListener('click', ()=>deal(dealN));
     $('#redealBtn').addEventListener('click', redeal);
@@ -367,12 +369,10 @@
       refreshStats();
     });
 
-    // helpers
-    function escapeHTML(str){
-      return String(str).replace(/[&<>"']/g, s => ({
-        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'
-      }[s]));
-    }
+    // --- Init
+    setCluster(activeCluster);
+    // Frissítjük a számlálót induláskor
+    $('#count').textContent = getDeck(activeCluster).length;
   </script>
 </body>
 </html>
